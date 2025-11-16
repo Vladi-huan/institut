@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Estudiantes | Editar{% endblock %}
+
+{% block content %}
+<h1>Editar estudiante</h1>
+
+<form action="{{ url_for('estudiante.edit', id=estudiante.id_estudiante) }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">CI</label>
+        <input type="text" class="form-control" name="ci" value="{{ estudiante.ci }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text" class="form-control" name="direccion" value="{{ estudiante.direccion }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" class="form-control" name="telefono" value="{{ estudiante.telefono }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <input type="email" class="form-control" name="correo" value="{{ estudiante.correo }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Usuario asociado</label>
+        <select name="id_usuario" class="form-control" required>
+            {% for usuario in usuarios %}
+                <option value="{{ usuario.id_usuario }}" {% if usuario.id_usuario == estudiante.id_usuario %}selected{% endif %}>
+                    {{ usuario.usuario }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Materias | Crear{% endblock %}
+
+{% block content %}
+<h1>Registro de materia</h1>
+
+<form action="{{ url_for('materia.create') }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nombre de la materia</label>
+        <input type="text" class="form-control" name="nombre_materia" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Código de la materia</label>
+        <input type="text" class="form-control" name="codigo_materia" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Carrera</label>
+        <select name="id_carrera" class="form-control" required>
+            <option value="">Seleccione una carrera</option>
+            {% for carrera in carreras %}
+                <option value="{{ carrera.id_carrera }}">{{ carrera.nombre_carrera }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+{% endblock %}

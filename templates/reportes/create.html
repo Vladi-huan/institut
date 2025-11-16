@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Reportes | Crear{% endblock %}
+
+{% block content %}
+<h1>Registro de reporte</h1>
+
+<form action="{{ url_for('reporte.create') }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Título</label>
+        <input type="text" class="form-control" name="titulo" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea class="form-control" name="descripcion" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control" name="fecha" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel Informativo{% endblock %}
+
+{% block content %}
+<h1>Panel informativo</h1>
+
+<a href="{{ url_for('panel.create') }}" class="btn btn-success mb-3">Nuevo anuncio</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Contenido</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in paneles %}
+        <tr>
+            <td>{{ item.id_panel }}</td>
+            <td>{{ item.titulo }}</td>
+            <td>{{ item.contenido }}</td>
+            <td>{{ item.fecha.strftime('%d/%m/%Y') }}</td>
+            <td>
+                <a href="{{ url_for('panel.edit', id=item.id_panel) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('panel.delete', id=item.id_panel) }}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

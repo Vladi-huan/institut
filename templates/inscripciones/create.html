@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscripciones | Crear{% endblock %}
+
+{% block content %}
+<h1>Registro de inscripción</h1>
+
+<form action="{{ url_for('inscripcion.create') }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <select name="id_estudiante" class="form-control" required>
+            <option value="">Seleccione un estudiante</option>
+            {% for estudiante in estudiantes %}
+                <option value="{{ estudiante.id_estudiante }}">{{ estudiante.usuario.nombre }} {{ estudiante.usuario.apellido }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Oferta académica</label>
+        <select name="id_oferta" class="form-control" required>
+            <option value="">Seleccione una oferta</option>
+            {% for oferta in ofertas %}
+                <option value="{{ oferta.id_oferta }}">{{ oferta.materia.nombre_materia }} - {{ oferta.paralelo.nombre_paralelo }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha inscripción</label>
+        <input type="date" class="form-control" name="fecha_inscripcion" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Estado</label>
+        <select name="estado" class="form-control" required>
+            <option value="Activa">Activa</option>
+            <option value="Anulada">Anulada</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Docentes{% endblock %}
+
+{% block content %}
+<h1>Lista de docentes</h1>
+
+<a href="{{ url_for('docente.create') }}" class="btn btn-success mb-3">Nuevo docente</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>CI</th>
+            <th>Dirección</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Categoría</th>
+            <th>Usuario</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in docentes %}
+        <tr>
+            <td>{{ item.id_docente }}</td>
+            <td>{{ item.ci }}</td>
+            <td>{{ item.direccion }}</td>
+            <td>{{ item.telefono }}</td>
+            <td>{{ item.correo }}</td>
+            <td>{{ item.categoria_docente }}</td>
+            <td>{{ item.usuario.usuario }}</td>
+            <td>
+                <a href="{{ url_for('docente.edit', id=item.id_docente) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('docente.delete', id=item.id_docente) }}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Instituto Académico{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Instituto</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <!-- Mi perfil -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {{is_active('/perfil')}}" href="#" role="button"
+                            data-bs-toggle="dropdown">
+                            Mi perfil
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Ver perfil</a></li>
+                            <li><a class="dropdown-item" href="#">Cerrar sesión</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Administración académica -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Administración académica
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {{is_active('/usuarios/')}}" href="/usuarios/">Usuarios</a></li>
+                            <li><a class="dropdown-item {{is_active('/estudiantes/')}}" href="/estudiantes/">Estudiantes</a></li>
+                            <li><a class="dropdown-item {{is_active('/docentes/')}}" href="/docentes/">Docentes</a></li>
+                            <li><a class="dropdown-item {{is_active('/materias/')}}" href="/materias/">Materias</a></li>
+                            <li><a class="dropdown-item {{is_active('/carreras/')}}" href="/carreras/">Carreras</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Control académico -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Control
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {{is_active('/gestiones/')}}" href="/gestiones/">Gestiones</a></li>
+                            <li><a class="dropdown-item {{is_active('/paralelos/')}}" href="/paralelos/">Paralelos</a></li>
+                            <li><a class="dropdown-item {{is_active('/ofertas/')}}" href="/ofertas/">Ofertas</a></li>
+                            <li><a class="dropdown-item {{is_active('/inscripciones/')}}" href="/inscripciones/">Inscripciones</a></li>
+                            <li><a class="dropdown-item {{is_active('/calificaciones/')}}" href="/calificaciones/">Calificaciones</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Reportes -->
+                    <li class="nav-item">
+                        <a class="nav-link {{is_active('/reportes/')}}" href="/reportes/">Reportes</a>
+                    </li>
+
+                    <!-- Panel -->
+                    <li class="nav-item">
+                        <a class="nav-link {{is_active('/panel/')}}" href="/panel/">Panel informativo</a>
+                    </li>
+
+                    <!-- Permisos -->
+                    <li class="nav-item">
+                        <a class="nav-link {{is_active('/permisos/')}}" href="/permisos/">Permisos</a>
+                    </li>
+                </ul>
+
+                <!-- Buscador -->
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Buscar..." aria-label="Buscar">
+                    <button class="btn btn-outline-success" type="submit">Buscar</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido dinámico -->
+    <main class="container mb-5">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Panel informativo fijo -->
+    <footer class="bg-light py-4 mt-auto border-top">
+        <div class="container">
+            <h6 class="text-muted">Panel informativo</h6>
+            <p class="mb-0">Aquí se mostrará información sobre el instituto, noticias y anuncios importantes.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+
+</html>

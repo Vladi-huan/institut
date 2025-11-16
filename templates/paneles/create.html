@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel | Crear{% endblock %}
+
+{% block content %}
+<h1>Registro de anuncio en el panel</h1>
+
+<form action="{{ url_for('panel.create') }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Título</label>
+        <input type="text" class="form-control" name="titulo" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Contenido</label>
+        <textarea class="form-control" name="contenido" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control" name="fecha" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+{% endblock %}

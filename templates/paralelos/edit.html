@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Paralelos | Editar{% endblock %}
+
+{% block content %}
+<h1>Editar paralelo</h1>
+
+<form action="{{ url_for('paralelo.edit', id=paralelo.id_paralelo) }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nombre del paralelo</label>
+        <input type="text" class="form-control" name="nombre_paralelo" value="{{ paralelo.nombre_paralelo }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Carrera</label>
+        <select name="id_carrera" class="form-control" required>
+            {% for carrera in carreras %}
+                <option value="{{ carrera.id_carrera }}" {% if carrera.id_carrera == paralelo.id_carrera %}selected{% endif %}>
+                    {{ carrera.nombre_carrera }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{% endblock %}

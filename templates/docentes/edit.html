@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Docentes | Editar{% endblock %}
+
+{% block content %}
+<h1>Editar docente</h1>
+
+<form action="{{ url_for('docente.edit', id=docente.id_docente) }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">CI</label>
+        <input type="text" class="form-control" name="ci" value="{{ docente.ci }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text" class="form-control" name="direccion" value="{{ docente.direccion }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" class="form-control" name="telefono" value="{{ docente.telefono }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <input type="email" class="form-control" name="correo" value="{{ docente.correo }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Categoría docente</label>
+        <select name="categoria_docente" class="form-control" required>
+            <option value="Rector" {% if docente.categoria_docente == 'Rector' %}selected{% endif %}>Rector</option>
+            <option value="Director" {% if docente.categoria_docente == 'Director' %}selected{% endif %}>Director</option>
+            <option value="Secretaria" {% if docente.categoria_docente == 'Secretaria' %}selected{% endif %}>Secretaria</option>
+            <option value="Docente" {% if docente.categoria_docente == 'Docente' %}selected{% endif %}>Docente</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Usuario asociado</label>
+        <select name="id_usuario" class="form-control" required>
+            {% for usuario in usuarios %}
+                <option value="{{ usuario.id_usuario }}" {% if usuario.id_usuario == docente.id_usuario %}selected{% endif %}>
+                    {{ usuario.usuario }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{% endblock %}

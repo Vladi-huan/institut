@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscripciones | Editar{% endblock %}
+
+{% block content %}
+<h1>Editar inscripción</h1>
+
+<form action="{{ url_for('inscripcion.edit', id=inscripcion.id_inscripcion) }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <select name="id_estudiante" class="form-control" disabled>
+            {% for estudiante in estudiantes %}
+                <option value="{{ estudiante.id_estudiante }}" {% if estudiante.id_estudiante == inscripcion.id_estudiante %}selected{% endif %}>
+                    {{ estudiante.usuario.nombre }} {{ estudiante.usuario.apellido }}
+                </option>
+            {% endfor %}
+        </select>
+        <small class="text-muted">El estudiante no puede cambiarse</small>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Oferta académica</label>
+        <select name="id_oferta" class="form-control" required>
+            {% for oferta in ofertas %}
+                <option value="{{ oferta.id_oferta }}" {% if oferta.id_oferta == inscripcion.id_oferta %}selected{% endif %}>
+                    {{ oferta.materia.nombre_materia }} - {{ oferta.paralelo.nombre_paralelo }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha inscripción</label>
+        <input type="date" class="form-control" name="fecha_inscripcion" value="{{ inscripcion.fecha_inscripcion.strftime('%Y-%m-%d') }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Estado</label>
+        <select name="estado" class="form-control" required>
+            <option value="Activa" {% if inscripcion.estado == 'Activa' %}selected{% endif %}>Activa</option>
+            <option value="Anulada" {% if inscripcion.estado == 'Anulada' %}selected{% endif %}>Anulada</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{% endblock %}

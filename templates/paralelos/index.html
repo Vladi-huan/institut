@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Paralelos{% endblock %}
+
+{% block content %}
+<h1>Lista de paralelos</h1>
+
+<a href="{{ url_for('paralelo.create') }}" class="btn btn-success mb-3">Nuevo paralelo</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre del paralelo</th>
+            <th>Carrera</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in paralelos %}
+        <tr>
+            <td>{{ item.id_paralelo }}</td>
+            <td>{{ item.nombre_paralelo }}</td>
+            <td>{{ item.carrera.nombre_carrera }}</td>
+            <td>
+                <a href="{{ url_for('paralelo.edit', id=item.id_paralelo) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('paralelo.delete', id=item.id_paralelo) }}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Usuarios | Crear{% endblock %}
+
+{% block content %}
+<h1>Registro de usuario</h1>
+
+<form action="{{ url_for('usuario.create') }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" name="nombre" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Apellido</label>
+        <input type="text" class="form-control" name="apellido" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <input type="email" class="form-control" name="correo" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Usuario</label>
+        <input type="text" class="form-control" name="usuario" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <input type="password" class="form-control" name="contraseña" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Rol</label>
+        <select name="id_rol" class="form-control" required>
+            <option value="">Seleccione un rol</option>
+            {% for rol in roles %}
+                <option value="{{ rol.id_rol }}">{{ rol.nombre_rol }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Activo</label>
+        <select name="activo" class="form-control">
+            <option value="True">Sí</option>
+            <option value="False">No</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+{% endblock %}

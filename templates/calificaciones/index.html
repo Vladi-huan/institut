@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Calificaciones{% endblock %}
+
+{% block content %}
+<h1>Lista de calificaciones</h1>
+
+<a href="{{ url_for('calificacion.create') }}" class="btn btn-success mb-3">Nueva calificación</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Materia</th>
+            <th>Nota</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in calificaciones %}
+        <tr>
+            <td>{{ item.id_calificacion }}</td>
+            <td>{{ item.estudiante.usuario.nombre }} {{ item.estudiante.usuario.apellido }}</td>
+            <td>{{ item.oferta.materia.nombre_materia }}</td>
+            <td>{{ item.nota }}</td>
+            <td>{{ item.fecha.strftime('%d/%m/%Y') }}</td>
+            <td>
+                <a href="{{ url_for('calificacion.edit', id=item.id_calificacion) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('calificacion.delete', id=item.id_calificacion) }}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

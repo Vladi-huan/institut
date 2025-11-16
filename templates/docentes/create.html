@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Docentes | Crear{% endblock %}
+
+{% block content %}
+<h1>Registro de docente</h1>
+
+<form action="{{ url_for('docente.create') }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">CI</label>
+        <input type="text" class="form-control" name="ci" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text" class="form-control" name="direccion">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" class="form-control" name="telefono">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <input type="email" class="form-control" name="correo">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Categoría docente</label>
+        <select name="categoria_docente" class="form-control" required>
+            <option value="">Seleccione una categoría</option>
+            <option value="Rector">Rector</option>
+            <option value="Director">Director</option>
+            <option value="Secretaria">Secretaria</option>
+            <option value="Docente">Docente</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Usuario asociado</label>
+        <select name="id_usuario" class="form-control" required>
+            <option value="">Seleccione un usuario</option>
+            {% for usuario in usuarios %}
+                <option value="{{ usuario.id_usuario }}">{{ usuario.usuario }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+{% endblock %}

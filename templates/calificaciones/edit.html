@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Calificaciones | Editar{% endblock %}
+
+{% block content %}
+<h1>Editar calificación</h1>
+
+<form action="{{ url_for('calificacion.edit', id=calificacion.id_calificacion) }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <select name="id_estudiante" class="form-control" disabled>
+            {% for estudiante in estudiantes %}
+                <option value="{{ estudiante.id_estudiante }}" {% if estudiante.id_estudiante == calificacion.id_estudiante %}selected{% endif %}>
+                    {{ estudiante.usuario.nombre }} {{ estudiante.usuario.apellido }}
+                </option>
+            {% endfor %}
+        </select>
+        <small class="text-muted">El estudiante no puede cambiarse</small>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Oferta académica</label>
+        <select name="id_oferta" class="form-control" required>
+            {% for oferta in ofertas %}
+                <option value="{{ oferta.id_oferta }}" {% if oferta.id_oferta == calificacion.id_oferta %}selected{% endif %}>
+                    {{ oferta.materia.nombre_materia }} - {{ oferta.paralelo.nombre_paralelo }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nota</label>
+        <input type="number" class="form-control" name="nota" value="{{ calificacion.nota }}" min="0" max="100" step="0.01" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control" name="fecha" value="{{ calificacion.fecha.strftime('%Y-%m-%d') }}" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{% endblock %}

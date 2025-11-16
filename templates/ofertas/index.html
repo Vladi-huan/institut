@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Oferta Académica{% endblock %}
+
+{% block content %}
+<h1>Lista de ofertas académicas</h1>
+
+<a href="{{ url_for('oferta.create') }}" class="btn btn-success mb-3">Nueva oferta</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Materia</th>
+            <th>Docente</th>
+            <th>Paralelo</th>
+            <th>Gestión</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in ofertas %}
+        <tr>
+            <td>{{ item.id_oferta }}</td>
+            <td>{{ item.materia.nombre_materia }}</td>
+            <td>{{ item.docente.usuario.nombre }} {{ item.docente.usuario.apellido }}</td>
+            <td>{{ item.paralelo.nombre_paralelo }}</td>
+            <td>{{ item.gestion.nombre_gestion }}</td>
+            <td>
+                <a href="{{ url_for('oferta.edit', id=item.id_oferta) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('oferta.delete', id=item.id_oferta) }}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Oferta Académica | Crear{% endblock %}
+
+{% block content %}
+<h1>Registro de oferta académica</h1>
+
+<form action="{{ url_for('oferta.create') }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Materia</label>
+        <select name="id_materia" class="form-control" required>
+            <option value="">Seleccione una materia</option>
+            {% for materia in materias %}
+                <option value="{{ materia.id_materia }}">{{ materia.nombre_materia }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Docente</label>
+        <select name="id_docente" class="form-control" required>
+            <option value="">Seleccione un docente</option>
+            {% for docente in docentes %}
+                <option value="{{ docente.id_docente }}">{{ docente.usuario.nombre }} {{ docente.usuario.apellido }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Paralelo</label>
+        <select name="id_paralelo" class="form-control" required>
+            <option value="">Seleccione un paralelo</option>
+            {% for paralelo in paralelos %}
+                <option value="{{ paralelo.id_paralelo }}">{{ paralelo.nombre_paralelo }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Gestión</label>
+        <select name="id_gestion" class="form-control" required>
+            <option value="">Seleccione una gestión</option>
+            {% for gestion in gestiones %}
+                <option value="{{ gestion.id_gestion }}">{{ gestion.nombre_gestion }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+{% endblock %}
+
