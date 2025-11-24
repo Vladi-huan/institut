@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Reportes | Crear{% endblock %}
@@ -7,17 +8,31 @@
 
 <form action="{{ url_for('reporte.create') }}" method="POST">
     <div class="mb-3">
-        <label class="form-label">Título</label>
-        <input type="text" class="form-control" name="titulo" required>
-    </div>
-    <div class="mb-3">
         <label class="form-label">Descripción</label>
         <textarea class="form-control" name="descripcion" required></textarea>
     </div>
+
     <div class="mb-3">
-        <label class="form-label">Fecha</label>
-        <input type="date" class="form-control" name="fecha" required>
+        <label class="form-label">Tipo de reporte</label>
+        <select class="form-select" name="tipo_reporte" required>
+            <option value="">Seleccione...</option>
+            <option value="Notas">Notas</option>
+            <option value="Inscripciones">Inscripciones</option>
+            <option value="General">General</option>
+        </select>
     </div>
-    <button type="submit" class="btn btn-primary">Registrar</button>
+
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <input type="text" class="form-control-plaintext" 
+               value="{{ usuario_actual.nombre }} {{ usuario_actual.apellido }}" readonly>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha del reporte</label>
+        <input type="text" class="form-control-plaintext" value="{{ current_date }}" readonly>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Generar reporte</button>
 </form>
 {% endblock %}

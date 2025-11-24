@@ -2,36 +2,60 @@
 
 {% block title %}Calificaciones{% endblock %}
 
+{% block page_title %} Lista de Calificaciones{% endblock %}
+
 {% block content %}
 <h1>Lista de calificaciones</h1>
 
 <a href="{{ url_for('calificacion.create') }}" class="btn btn-success mb-3">Nueva calificación</a>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Estudiante</th>
-            <th>Materia</th>
-            <th>Nota</th>
-            <th>Fecha</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for item in calificaciones %}
-        <tr>
-            <td>{{ item.id_calificacion }}</td>
-            <td>{{ item.estudiante.usuario.nombre }} {{ item.estudiante.usuario.apellido }}</td>
-            <td>{{ item.oferta.materia.nombre_materia }}</td>
-            <td>{{ item.nota }}</td>
-            <td>{{ item.fecha.strftime('%d/%m/%Y') }}</td>
-            <td>
-                <a href="{{ url_for('calificacion.edit', id=item.id_calificacion) }}" class="btn btn-warning btn-sm">Editar</a>
-                <a href="{{ url_for('calificacion.delete', id=item.id_calificacion) }}" class="btn btn-danger btn-sm">Eliminar</a>
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="table-responsive table-custom">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Estudiante</th>
+                <th>Materia</th>
+                <th>Oferta</th>
+                <th>Gestión</th>
+                <th>Nota 1</th>
+                <th>Nota 2</th>
+                <th>Nota 3</th>
+                <th>Nota Final</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in calificaciones %}
+            <tr>
+                <td>{{ item.id_calificacion }}</td>
+                <td>
+                    {{ item.inscripcion.estudiante.usuario.nombre }}
+                    {{ item.inscripcion.estudiante.usuario.apellido }}
+                </td>
+                <!-- Acceso correcto a materia y gestión a través de oferta -->
+                <td>{{ item.inscripcion.oferta.materia.nombre_materia }}</td>
+                <td>{{ item.inscripcion.oferta.descripcion }}</td>
+                <td>{{ item.inscripcion.oferta.gestion.nombre_gestion }}</td>
+                <td>{{ item.nota1 }}</td>
+                <td>{{ item.nota2 }}</td>
+                <td>{{ item.nota3 }}</td>
+                <td><strong>{{ item.nota_final }}</strong></td>
+                <td>
+                    {% if item.estado_academico == 'Aprobado' %}
+                        <span class="badge bg-success">Aprobado</span>
+                    {% else %}
+                        <span class="badge bg-danger">Reprobado</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('calificacion.edit', id=item.id_calificacion) }}" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="{{ url_for('calificacion.delete', id=item.id_calificacion) }}" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="py-4">
+    <h2 class="mb-4">Bienvenido, {{ user.nombre_completo }}</h2>
+    
+    <!-- estadisticas por el momento solo llamanos el numero de inscritos es decir se CUENTAN -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-2" style="font-size: 0.85rem; opacity: 0.9;">Estudiantes</h6>
+                        <h2 class="mb-0">{{ stats.estudiantes }}</h2>
+                    </div>
+                    <i class="bi bi-people-fill stat-icon"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #06d6a0, #118ab2);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-2" style="font-size: 0.85rem; opacity: 0.9;">Docentes</h6>
+                        <h2 class="mb-0">{{ stats.docentes }}</h2>
+                    </div>
+                    <i class="bi bi-person-workspace stat-icon"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #ff6b6b, #ee5a6f);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-2" style="font-size: 0.85rem; opacity: 0.9;">Materias</h6>
+                        <h2 class="mb-0">{{ stats.materias }}</h2>
+                    </div>
+                    <i class="bi bi-book-fill stat-icon"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #ffd60a, #ffc300);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-2" style="font-size: 0.85rem; opacity: 0.9;">Inscripciones</h6>
+                        <h2 class="mb-0">{{ stats.inscripciones }}</h2>
+                    </div>
+                    <i class="bi bi-pencil-square stat-icon"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+ <!-- AQUI REDIRECCIONAMOS CON LSO ACCESOS RAPIDOS -->
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">
+                        <i class="bi bi-lightning-fill text-warning"></i> Accesos Rapidos
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <a href="#" class="btn btn-outline-primary w-100 py-3">
+                                <i class="bi bi-person-plus-fill d-block mb-2" style="font-size: 2rem;"></i>
+                                Nuevo Estudiante
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="#" class="btn btn-outline-success w-100 py-3">
+                                <i class="bi bi-person-badge-fill d-block mb-2" style="font-size: 2rem;"></i>
+                                Nuevo Docente
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="#" class="btn btn-outline-danger w-100 py-3">
+                                <i class="bi bi-clipboard-check-fill d-block mb-2" style="font-size: 2rem;"></i>
+                                Nueva Inscripción
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">
+                        <i class="bi bi-info-circle-fill text-info"></i> Información
+                    </h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            Sistema operativo
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-person-circle"></i>
+                            Rol: <strong>{{ user.rol.nombre_rol }}</strong>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-envelope"></i>
+                            {{ user.correo }}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

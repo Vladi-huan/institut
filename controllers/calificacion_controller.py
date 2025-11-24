@@ -17,6 +17,7 @@ def create():
             id_inscripcion=int(request.form['id_inscripcion']),
             nota1=float(request.form['nota1']),
             nota2=float(request.form['nota2']),
+            nota3=float(request.form['nota3']),
             nota_final=float(request.form['nota_final']),
             estado_academico=request.form['estado_academico']
         )
@@ -32,6 +33,7 @@ def edit(id):
         calificacion.update(
             nota1=float(request.form['nota1']),
             nota2=float(request.form['nota2']),
+            nota3=float(request.form['nota3']),
             nota_final=float(request.form['nota_final']),
             estado_academico=request.form['estado_academico']
         )

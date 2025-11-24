@@ -7,18 +7,17 @@ class Usuario(db.Model):
     id_usuario = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(80), nullable=False)
     apellido = db.Column(db.String(80), nullable=False)
-    correo = db.Column(db.String(120), unique=True, nullable=False)
-    usuario = db.Column(db.String(50), unique=True, nullable=False)
-    contraseña = db.Column(db.String(128), nullable=False)
+    correo = db.Column(db.String(120), unique=True, nullable=False, index=True)
+    usuario = db.Column(db.String(50), unique=True, nullable=False, index=True)
+    contraseña = db.Column(db.String(255), nullable=False)
     activo = db.Column(db.Boolean, default=True, nullable=False)
+    fecha_registro = db.Column(db.DateTime, default=db.func.current_timestamp())
 
-    # Relación con Rol
-    id_rol = db.Column(db.Integer, db.ForeignKey("roles.id_rol"), nullable=False)
+    id_rol = db.Column(db.Integer, db.ForeignKey("roles.id_rol", ondelete="RESTRICT"), nullable=False)
     rol = db.relationship("Rol", back_populates="usuarios")
 
-    # Relación 1:1 con Estudiante y Docente
-    estudiante = db.relationship("Estudiante", back_populates="usuario", uselist=False)
-    docente = db.relationship("Docente", back_populates="usuario", uselist=False)
+    estudiante = db.relationship("Estudiante", back_populates="usuario", uselist=False, cascade="all, delete-orphan")
+    docente = db.relationship("Docente", back_populates="usuario", uselist=False, cascade="all, delete-orphan")
 
     def __init__(self, nombre, apellido, correo, usuario, contraseña, id_rol, activo=True):
         self.nombre = nombre
@@ -36,6 +35,10 @@ class Usuario(db.Model):
     def verify_password(self, password):
         return check_password_hash(self.contraseña, password)
 
+    @property
+    def nombre_completo(self):
+        return f"{self.nombre} {self.apellido}"
+
     def save(self):
         db.session.add(self)
         db.session.commit()
@@ -47,15 +50,18 @@ class Usuario(db.Model):
     @staticmethod
     def get_by_id(id_usuario):
         return Usuario.query.get(id_usuario)
+    
+    @staticmethod
+    def get_by_username(username):
+        return Usuario.query.filter_by(usuario=username).first()
 
-    def update(self, nombre=None, apellido=None, correo=None, usuario=None, contraseña=None, id_rol=None, activo=None):
-        if nombre: self.nombre = nombre
-        if apellido: self.apellido = apellido
-        if correo: self.correo = correo
-        if usuario: self.usuario = usuario
-        if contraseña: self.contraseña = self.hash_password(contraseña)
-        if id_rol: self.id_rol = id_rol
-        if activo is not None: self.activo = activo
+    def update(self, **kwargs):
+        for key, value in kwargs.items():
+            if value is not None:
+                if key == 'contraseña':
+                    setattr(self, key, self.hash_password(value))
+                else:
+                    setattr(self, key, value)
         db.session.commit()
 
     def delete(self):

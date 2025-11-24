@@ -9,8 +9,6 @@ class Materia(db.Model):
 
     id_carrera = db.Column(db.Integer, db.ForeignKey("carreras.id_carrera"), nullable=False)
     carrera = db.relationship("Carrera", back_populates="materias")
-
-    inscripciones = db.relationship("Inscripcion", back_populates="materia")
     ofertas = db.relationship("Oferta", back_populates="materia")
 
     def __init__(self, nombre_materia, codigo_materia, id_carrera):
@@ -18,7 +16,18 @@ class Materia(db.Model):
         self.codigo_materia = codigo_materia
         self.id_carrera = id_carrera
 
-    # Métodos utilitarios
+    @property
+    def todas_inscripciones(self):
+        inscripciones = []
+        for oferta in self.ofertas:
+            try:
+                ins = oferta.inscripciones.all()
+            except Exception:
+                ins = oferta.inscripciones or []
+            inscripciones.extend(ins)
+        return inscripciones
+
+    
     @staticmethod
     def get_all():
         return Materia.query.all()

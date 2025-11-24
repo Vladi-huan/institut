@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block login_content %}
+<div class="container-fluid">
+    <div class="row min-vh-100">
+        <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center" 
+             style="background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);">
+            <div class="text-white text-center">
+                <i class="bi bi-mortarboard-fill" style="font-size: 8rem;"></i>
+                <h1 class="mt-4">Sistema de Gestión Académica</h1>
+                <p class="lead">Administra tu institución de forma eficiente</p>
+            </div>
+        </div>
+        
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+            <div class="w-75">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <h3 class="text-center mb-4">Iniciar Sesion</h3>
+                        
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+                        
+                        <form method="POST" action="{{ url_for('auth.login') }}">
+                            <div class="mb-3">
+                                <label for="usuario" class="form-label">
+                                    <i class="bi bi-person"></i> Usuario
+                                </label>
+                                <input type="text" class="form-control" id="usuario" name="usuario" required autofocus>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="contraseña" class="form-label">
+                                    <i class="bi bi-lock"></i> Contraseña
+                                </label>
+                                <input type="password" class="form-control" id="contraseña" name="contraseña" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100 py-2">
+                                <i class="bi bi-box-arrow-in-right"></i> Ingresar
+                            </button>
+                        </form>
+                        
+                        <div class="text-center mt-4">
+                            <small class="text-muted">
+                                Usuario por defecto: <strong>admin</strong> / Contraseña: <strong>admin123</strong>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

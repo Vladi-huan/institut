@@ -1,59 +1,113 @@
-from flask import Flask, request, render_template
+from flask import Flask, render_template, redirect, url_for, flash, session, request
 from database import db
+from datetime import timedelta
+import os
 
-# Importar todos los blueprints desde controllers
-from controllers import usuario_controller
-from controllers import rol_controller
-from controllers import estudiante_controller
-from controllers import docente_controller
-from controllers import carrera_controller
-from controllers import materia_controller
-from controllers import gestion_controller
-from controllers import paralelo_controller
-from controllers import oferta_controller
-from controllers import inscripcion_controller
-from controllers import calificacion_controller
-from controllers import reporte_controller
-from controllers import panel_controller
-from controllers import permiso_controller
-
-app=Flask(__name__)
-
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///instituto.db"
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app = Flask(__name__)
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'tu-clave-secreta-muy-segura-cambiar-en-produccion')
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///instituto.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(hours=2)
 
 db.init_app(app)
 
-# Registrar todos los blueprints
-app.register_blueprint(usuario_controller.usuario_dp)
-app.register_blueprint(rol_controller.rol_dp)
-app.register_blueprint(estudiante_controller.estudiante_dp)
-app.register_blueprint(docente_controller.docente_dp)
-app.register_blueprint(carrera_controller.carrera_dp)
-app.register_blueprint(materia_controller.materia_dp)
-app.register_blueprint(gestion_controller.gestion_dp)
-app.register_blueprint(paralelo_controller.paralelo_dp)
-app.register_blueprint(oferta_controller.oferta_dp)
-app.register_blueprint(inscripcion_controller.inscripcion_dp)
-app.register_blueprint(calificacion_controller.calificacion_dp)
-app.register_blueprint(reporte_controller.reporte_dp)
-app.register_blueprint(panel_controller.panel_dp)
-app.register_blueprint(permiso_controller.permiso_dp)
+# Importar controladores
+from controllers.auth_controller import auth_bp
+from controllers.usuario_controller import usuario_dp
+from controllers.rol_controller import rol_dp
+from controllers.estudiante_controller import estudiante_dp
+from controllers.docente_controller import docente_dp
+from controllers.carrera_controller import carrera_dp
+from controllers.materia_controller import materia_dp
+from controllers.gestion_controller import gestion_dp
+from controllers.paralelo_controller import paralelo_dp
+from controllers.oferta_controller import oferta_dp
+from controllers.inscripcion_controller import inscripcion_dp
+from controllers.calificacion_controller import calificacion_dp
+from controllers.reporte_controller import reporte_dp
+from controllers.panel_controller import panel_dp
+from controllers.permiso_controller import permiso_dp
 
-# Activador de rutas en el menú
+# Registrar blueprints
+app.register_blueprint(auth_bp, url_prefix='/auth')
+app.register_blueprint(usuario_dp, url_prefix='/usuarios')
+app.register_blueprint(rol_dp, url_prefix='/roles')
+app.register_blueprint(estudiante_dp, url_prefix='/estudiantes')
+app.register_blueprint(docente_dp, url_prefix='/docentes')
+app.register_blueprint(carrera_dp, url_prefix='/carreras')
+app.register_blueprint(materia_dp, url_prefix='/materias')
+app.register_blueprint(gestion_dp, url_prefix='/gestiones')
+app.register_blueprint(paralelo_dp, url_prefix='/paralelos')
+app.register_blueprint(oferta_dp, url_prefix='/ofertas')
+app.register_blueprint(inscripcion_dp, url_prefix='/inscripciones')
+app.register_blueprint(calificacion_dp, url_prefix='/calificaciones')
+app.register_blueprint(reporte_dp, url_prefix='/reportes')
+app.register_blueprint(panel_dp, url_prefix='/panel')
+app.register_blueprint(permiso_dp, url_prefix='/permisos')
+
+@app.route('/')
+def index():
+    if 'id_usuario' in session:   # 🔑 corregido
+        return redirect(url_for('dashboard'))
+    return redirect(url_for('auth.login'))
+
+@app.route('/dashboard')
+def dashboard():
+    if 'id_usuario' not in session:   # 🔑 corregido
+        return redirect(url_for('auth.login'))
+    
+    from models.usuario_model import Usuario
+    user = Usuario.get_by_id(session['id_usuario'])   # 🔑 corregido
+    
+    # Estadísticas básicas
+    from models.estudiante_model import Estudiante
+    from models.docente_model import Docente
+    from models.materia_model import Materia
+    from models.inscripcion_model import Inscripcion
+    
+    stats = {
+        'estudiantes': Estudiante.query.count(),
+        'docentes': Docente.query.count(),
+        'materias': Materia.query.count(),
+        'inscripciones': Inscripcion.query.count()
+    }
+    
+    return render_template('dashboard.html', user=user, stats=stats)
+
 @app.context_processor
-def inject_active_path():
-    def is_active(path):
-        return 'active' if request.path == path else ''
-    return dict(is_active=is_active)
+def inject_user():
+    if 'id_usuario' in session:   # 🔑 corregido
+        from models.usuario_model import Usuario
+        user = Usuario.get_by_id(session['id_usuario'])   # 🔑 corregido
+        return {'current_user': user}
+    return {'current_user': None}
 
-# Ruta principal
-@app.route("/")
-def home():
-    return render_template("base.html")
+with app.app_context():
+    db.create_all()
+    
+    # Crear roles por defecto si no existen
+    from models.rol_model import Rol
+    if Rol.query.count() == 0:
+        roles = [
+            Rol(nombre_rol='Administrador'),
+            Rol(nombre_rol='Docente'),
+            Rol(nombre_rol='Estudiante')
+        ]
+        for rol in roles:
+            rol.save()
+        
+        # Crear usuario admin por defecto
+        from models.usuario_model import Usuario
+        admin = Usuario(
+            nombre='Admin',
+            apellido='Sistema',
+            correo='admin@instituto.edu',
+            usuario='admin',
+            contraseña='admin123',
+            id_rol=1
+        )
+        admin.save()
+        print("Usuario administrador creado: admin/admin123")
 
-# Inicializar base de datos y ejecutar
-if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
+if __name__ == '__main__':
     app.run(debug=True)

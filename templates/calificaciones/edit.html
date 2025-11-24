@@ -6,35 +6,50 @@
 <h1>Editar calificación</h1>
 
 <form action="{{ url_for('calificacion.edit', id=calificacion.id_calificacion) }}" method="POST">
+    <!-- Estudiante (no editable) -->
     <div class="mb-3">
         <label class="form-label">Estudiante</label>
-        <select name="id_estudiante" class="form-control" disabled>
-            {% for estudiante in estudiantes %}
-                <option value="{{ estudiante.id_estudiante }}" {% if estudiante.id_estudiante == calificacion.id_estudiante %}selected{% endif %}>
-                    {{ estudiante.usuario.nombre }} {{ estudiante.usuario.apellido }}
-                </option>
-            {% endfor %}
-        </select>
+        <input type="text" class="form-control" 
+               value="{{ calificacion.inscripcion.estudiante.usuario.nombre }} {{ calificacion.inscripcion.estudiante.usuario.apellido }}" 
+               disabled>
         <small class="text-muted">El estudiante no puede cambiarse</small>
     </div>
+
+    <!-- Materia / Oferta (no editable en este caso, se toma de la inscripción) -->
     <div class="mb-3">
-        <label class="form-label">Oferta académica</label>
-        <select name="id_oferta" class="form-control" required>
-            {% for oferta in ofertas %}
-                <option value="{{ oferta.id_oferta }}" {% if oferta.id_oferta == calificacion.id_oferta %}selected{% endif %}>
-                    {{ oferta.materia.nombre_materia }} - {{ oferta.paralelo.nombre_paralelo }}
-                </option>
-            {% endfor %}
+        <label class="form-label">Materia / Oferta</label>
+        <input type="text" class="form-control" 
+               value="{{ calificacion.inscripcion.oferta.materia.nombre_materia }} - {{ calificacion.inscripcion.oferta.descripcion }} - {{ calificacion.inscripcion.oferta.gestion.nombre_gestion }}" 
+               disabled>
+    </div>
+
+    <!-- Notas -->
+    <div class="mb-3">
+        <label class="form-label">Nota 1</label>
+        <input type="number" class="form-control" name="nota1" value="{{ calificacion.nota1 }}" min="0" max="100" step="0.01" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nota 2</label>
+        <input type="number" class="form-control" name="nota2" value="{{ calificacion.nota2 }}" min="0" max="100" step="0.01" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nota 3</label>
+        <input type="number" class="form-control" name="nota3" value="{{ calificacion.nota3 }}" min="0" max="100" step="0.01" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nota Final</label>
+        <input type="number" class="form-control" name="nota_final" value="{{ calificacion.nota_final }}" min="0" max="100" step="0.01" required>
+    </div>
+
+    <!-- Estado académico -->
+    <div class="mb-3">
+        <label class="form-label">Estado académico</label>
+        <select name="estado_academico" class="form-control" required>
+            <option value="Aprobado" {% if calificacion.estado_academico == 'Aprobado' %}selected{% endif %}>Aprobado</option>
+            <option value="Reprobado" {% if calificacion.estado_academico == 'Reprobado' %}selected{% endif %}>Reprobado</option>
         </select>
     </div>
-    <div class="mb-3">
-        <label class="form-label">Nota</label>
-        <input type="number" class="form-control" name="nota" value="{{ calificacion.nota }}" min="0" max="100" step="0.01" required>
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Fecha</label>
-        <input type="date" class="form-control" name="fecha" value="{{ calificacion.fecha.strftime('%Y-%m-%d') }}" required>
-    </div>
+
     <button type="submit" class="btn btn-primary">Actualizar</button>
 </form>
 {% endblock %}
